@@ -50,8 +50,8 @@ Google Drive), und sag Claude einmal, wo er liegt.
 
 | Befehl | was er macht |
 | --- | --- |
-| `/ig-reel` | Eine Idee zu einem Reel. Drei Hooks aus [26 Formeln](skills/ig-reel/hooks.json), bewertet, dann Skript, Bildschirmtext und Taktplan mit Zeitmarken. |
-| `/ig-viral` | Findet, was in deiner Nische funktioniert, sortiert nach Vielfachem über dem Median jedes Accounts, benennt die Formel, schreibt die Swipe-Datei. |
+| `/ig-reel` | Eine Idee zu einem Reel. Erst das [Ziel](skills/ig-reel/ziele.md), dann drei Hooks aus [26 Formeln](skills/ig-reel/hooks.json), bewertet im Text und [im Bild](skills/ig-reel/erste-drei-sekunden.md), dann Skript, Bildschirmtext und Taktplan mit Zeitmarken. |
+| `/ig-viral` | Findet Reels und Karussells, die in deiner Nische funktionieren, sortiert nach Vielfachem über dem Median jedes Accounts, benennt die Formel, schreibt die Swipe-Datei und baut eigene Hooks auf dem bewährten Gerüst. |
 | `/ig-caption` | Die Caption, geprüft. Zeigt dir die 125 Zeichen, die der Feed vor dem Tippen wirklich zeigt, und prüft die Werbekennzeichnung. |
 | `/ig-carousel` | Karussells. Das Cover, das zum Wischen bringt, Folientext und die 1080x1350-Dateien. |
 | `/ig-story` | Die tägliche Story-Abfolge, welcher Sticker welche Aufgabe hat, und der DM-Trichter, bei dem sie sich zuerst bewegen. |
@@ -62,7 +62,7 @@ Google Drive), und sag Claude einmal, wo er liegt.
 | `/ig-reply` | Der Thread unter deinem eigenen Beitrag. Sortiert in Keyword / Interessent / Substanz / Frage / Zuspruch / Rauschen und schreibt in dieser Reihenfolge. |
 | `/ig-dm` | Die Keyword-Lieferung, die erste Nachricht, der Kooperations-Pitch und die zwei Nachfassungen. Zwei. |
 | `/ig-repurpose` | Ein Video, ein Podcast oder ein Newsletter zu einer Woche Reels und Karussells, die jeweils allein stehen. |
-| `/ig-audit` | Nachbetrachtung dessen, was du schon gepostet hast. Sortiert nach Ausreißer-Vielfachem und Teilen pro Reichweite, nicht nach Aufrufen. |
+| `/ig-audit` | Nachbetrachtung dessen, was du schon gepostet hast. Sortiert nach Ausreißer-Vielfachem und Teilen pro Reichweite, nicht nach Aufrufen, misst jedes Reel an seinem Ziel und diagnostiziert Flops an den ersten drei Sekunden. |
 
 ## Die Werkzeuge, die wirklich laufen
 
@@ -297,6 +297,9 @@ skills/ig-reel/hooks.json          26 Hook-Formeln: Vorlage, Beispiel, Bildschir
 skills/ig-reel/lang_de.py          alle deutschen Wortlisten und Regeln, zum Erweitern
 skills/ig-reel/hookscore.py        die fünf Hook-Prüfungen
 skills/ig-reel/beats.py            Skript zu Taktplan mit Zeitmarken
+skills/ig-reel/ziele.md            die vier Ziele: Speichern, Teilen, Folgen, Lead
+skills/ig-reel/erste-drei-sekunden.md
+                                   acht Prüfpunkte für das Bild bis Sekunde 3
 skills/ig-caption/caption.py       Vorschau des Feed-Schnitts und Caption-Prüfer
 skills/ig-human/slop.json          deutsche Floskel-Liste, unsichtbare Zeichen, Strukturen
 skills/ig-human/slop_en.json       die englische Original-Liste
@@ -312,6 +315,10 @@ templates/voice.md                 dein Stimmprofil. Das zuerst ausfüllen.
 Original von Jake Schincariol, [opusjake.ai](https://opusjake.ai),
 [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill).
 Deutsche Bearbeitung auf Basis von Version 1.0.0.
+
+Ziele, Einstiegs-Prüfung, Umbau-Regel und Karussell-Modus (2.1.0) gehen auf
+Ideen aus [claude-content-skills](https://github.com/Ootto-AI/claude-content-skills)
+(MIT) zurück, für dieses Paket neu auf Deutsch geschrieben.
 
 ## Lizenz
 

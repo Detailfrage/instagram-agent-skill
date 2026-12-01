@@ -1,6 +1,6 @@
 ---
 name: ig-viral
-description: Findet die Reels, die in der Nische des Nutzers gerade funktionieren, sortiert sie danach, wie weit jedes seinen eigenen Account übertroffen hat, benennt die Hook-Formel und macht daraus eine Swipe-Datei. Nutzen bei „finde virale Videos“, „was funktioniert gerade?“, „was posten andere in meiner Nische?“, „analysier diesen Account“, „bau mir eine Swipe-Datei“, oder wenn der Nutzer fragt, was er als Nächstes machen soll, und keinen Beleg dafür hat.
+description: Findet die Reels und Karussells, die in der Nische des Nutzers gerade funktionieren, sortiert sie danach, wie weit jedes seinen eigenen Account übertroffen hat, benennt die Hook-Formel bzw. den Folienaufbau und macht daraus eine Swipe-Datei und eigene Hooks, die die bewährte Struktur behalten. Nutzen bei „finde virale Videos“, „welche Karussells laufen in meiner Nische?“, „was funktioniert gerade?“, „was posten andere in meiner Nische?“, „analysier diesen Account“, „bau mir eine Swipe-Datei“, oder wenn der Nutzer fragt, was er als Nächstes machen soll, und keinen Beleg dafür hat.
 ---
 
 # ig-viral
@@ -155,6 +155,101 @@ Wort übersetzen.
 Gib nie „mach ein Reel wie dieses“ zurück. Gib eine Hook-Zeile zurück, die er
 morgen sagen könnte.
 
+### Die Umbau-Regel: Gerüst behalten, Reizwörter tauschen
+
+Bei einem Ausreißer-Hook hat der Beleg das **Gerüst** bestätigt, nicht die
+einzelnen Wörter. Also bleibt beim Umbau fest:
+
+- die Formel und die Reihenfolge der Satzteile,
+- die Genauigkeit: eine Zahl bleibt eine Zahl, und zwar **eine echte des
+  Nutzers**,
+- Länge und Rhythmus, ungefähr gleich viele Silben,
+- die Spannung und wo sie sich auflöst: Bleibt sie im Original offen, bleibt
+  sie offen,
+- die Perspektive: du, ich, wir.
+
+Getauscht werden nur die Wörter, die das Gefühl tragen: das Verb, die
+Verstärkung, das Substantiv mit der Ladung. Nimm Ersatz aus den anderen
+Ausreißer-Hooks derselben Swipe-Datei, nicht aus einem Synonymwörterbuch.
+
+```
+Ausreißer:  „Keiner sagt dir, dass deine ersten 30 Reels floppen werden“
+  gut       „Keiner sagt dir, dass deine ersten 20 Angebote verlieren müssen“
+            Gerüst gleich, Zahl echt, Reizwort getauscht
+  schlecht  „Viele Selbstständige verlieren am Anfang Angebote“
+            Gerüst weg, Spannung weg, klingt nach Ratgeber
+  schlecht  „Keiner sagt dir, dass deine ersten 30 Reels floppen werden“
+            wörtlich übernommen: fremde Zeile, und Instagram drückt Kopien
+```
+
+Schreib zu jedem der drei besten Ausreißer zwei bis drei Umbauten, lass sie
+durch `hookscore.py` laufen und gib die besten an `/ig-reel` weiter. Einen Hook,
+der kein Ausreißer war, baust du nicht um: Das würde nur eine schwache Idee
+neu anstreichen.
+
+## Karussell-Modus
+
+Dieselbe Idee, ein anderes Format. Nutzen, wenn der Nutzer Karussells plant
+oder fragt, welche Karussells in seiner Nische laufen. Die Regeln aus Schritt 2
+gelten unverändert: lesen, nicht scrapen, nie anmelden, die Struktur übernehmen,
+nie die Folien.
+
+**Was sich ändert:**
+
+- **Die Kennzahl.** Bei Karussells zeigt Instagram öffentlich keine Aufrufe.
+  Nimm **Likes plus Kommentare** des Karussells und teile durch den Median
+  derselben Summe über die letzten 12 Karussells dieses Accounts. Über 3x ist
+  ein Signal, wie bei Reels. Gemischt mit Reels vergleichen geht nicht: Reels
+  bekommen anders Reichweite.
+- **Was festgehalten wird.** Statt `hook` die Zeile auf Folie 1, wörtlich. Dazu
+  die Folienzahl und, für die drei besten, jede Folie und die Caption, als
+  Screenshot vom Nutzer oder abgeschrieben.
+- **Die Datei.** Für Karussells eine eigene Tabelle und eine eigene Ausgabe,
+  damit sich die Zahlen nicht mit den Reel-Aufrufen mischen. Die Spalte
+  `views` enthält hier Likes plus Kommentare, `median` den Median dieser Summe:
+
+```
+account	followers	median	views	hook
+@jemand	12000	340	1450	5 Fehler, die dich jedes Angebot kosten
+```
+
+```bash
+python3 swipe.py karussells.tsv --out ~/.claude/instagram/swipe-karussell.md
+```
+
+Das Skript benennt die Hook-Formel von Folie 1 wie bei Reels. In der Ausgabe
+steht weiter „Reels“ und die Zahl in der Aufrufe-Spalte; sag dem Nutzer, dass es
+hier Karussells sind und die Zahl Likes plus Kommentare ist.
+
+**Den Aufbau herausziehen.** Für jedes der drei besten Karussells jede Folie
+benennen nach ihrer Aufgabe: Hook, Einlösung, Beleg, Schritt, Zusammenfassung,
+Aufruf. Dann festhalten:
+
+- was Folie 1 zum Anhalten bringt: Behauptung, Zahl, Gegensatz, Frage,
+- wo der Beleg sitzt und welcher Art er ist: Ergebnis, Screenshot, Zahl,
+- welche Folie man speichert, und warum,
+- wo der Aufruf sitzt und wofür,
+- Folienzahl und Lesetakt: eine Idee pro Folie oder nicht.
+
+Am Ende **den Aufbau als nummerierte Liste von Folien-Aufgaben, ohne ein
+einziges Themenwort**:
+
+```
+AUFBAU  (aus @konto_b, 7,8x)
+  1 Hook: Zahl + Verlust
+  2 Einlösung: das Ergebnis vorweg
+  3 Schritt 1
+  4 Schritt 2
+  5 Schritt 3
+  6 Beleg: Screenshot vorher/nachher
+  7 Zusammenfassung zum Speichern
+  8 Aufruf: speichern
+```
+
+Diesen Aufbau mit Thema, Zielgruppe und Aufruf des Nutzers an `/ig-carousel`
+übergeben. Jede Folien-Aufgabe bleibt, jedes Wort ist neu und in der Stimme
+aus `voice.md`. Folie 1 bekommt die Umbau-Regel von oben.
+
 ## Ausgabe
 
 ```
@@ -186,3 +281,10 @@ arbeitet der Rest des Pakets mit dem eigenen Beleg des Nutzers statt mit
 Standards.
 
 Dieser Skill postet, folgt, liked und schreibt nichts. Er liest.
+
+---
+
+Umbau-Regel und Karussell-Modus gehen auf die Skills „hook-mining“ und
+„viral-carousel“ aus Ootto-AI/claude-content-skills (MIT) zurück, für dieses
+Paket neu auf Deutsch geschrieben und an die Lese-statt-Scrapen-Regeln oben
+angepasst.
