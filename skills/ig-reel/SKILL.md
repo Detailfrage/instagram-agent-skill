@@ -1,6 +1,6 @@
 ---
 name: ig-reel
-description: 'Schreibt ein Instagram-Reel aus einer rohen Idee: Hook-Optionen aus 26 Formeln, das gesprochene Skript, den Bildschirmtext und einen Taktplan mit Zeitmarken, in der Stimme des Nutzers und bewertet, bevor gedreht wird. Immer nutzen, wenn der Nutzer ein Reel, ein Kurzvideo-Skript, einen Hook oder ein Voiceover will, „mach ein Reel über X“, „schreib mir einen Hook“, „was sage ich im Video“, oder gleich aufnimmt und den ersten Satz noch nicht hat.'
+description: 'Schreibt ein Instagram-Reel aus einer rohen Idee: erst das Ziel (Speichern, Teilen, Folgen oder Lead), dann Hook-Optionen aus 26 Formeln mit geprüftem Einstieg für die ersten drei Sekunden im Bild, das gesprochene Skript, den Bildschirmtext und einen Taktplan mit Zeitmarken, in der Stimme des Nutzers und bewertet, bevor gedreht wird. Immer nutzen, wenn der Nutzer ein Reel, ein Kurzvideo-Skript, einen Hook oder ein Voiceover will, „mach ein Reel über X“, „schreib mir einen Hook“, „was sage ich im Video“, oder gleich aufnimmt und den ersten Satz noch nicht hat.'
 ---
 
 # ig-reel
@@ -39,6 +39,10 @@ Datei zeigen das Format, keine Ergebnisse.
 4. Gibt es `swipe.md` im Instagram-Ordner, lies sie. `/ig-viral` schreibt diese
    Datei, und sie ist der eigene Beleg des Nutzers dafür, welche Formeln in
    seiner Nische gerade funktionieren. Sie schlägt die Standards hier.
+5. Lies `ziele.md` und `erste-drei-sekunden.md` in diesem Ordner. Die erste
+   sagt, wie das Ziel des Reels Hook, Aufbau und Aufruf bestimmt. Die zweite
+   prüft, was in den ersten drei Sekunden zu sehen ist, denn `hookscore.py`
+   bewertet nur den Text.
 
 ## Die Form
 
@@ -48,10 +52,14 @@ fünf.
 ```
 0:00 - 0:02   HOOK        die Behauptung. Gesprochene Zeile und Bildschirmzeile
                           getrennt geschrieben. Bewegung im ersten Bild, kein
-                          starres Gesicht.
-0:02 - 0:07   DER EINSATZ warum das den Zuschauer betrifft. Ein Satz.
+                          starres Gesicht. Darf ankündigen, was am Ende kommt.
+0:02 - 0:07   DER EINSATZ warum das den Zuschauer betrifft. Ein Satz. Bei
+                          nummerierten Takten hier die Ziellinie zeigen
+                          („Schritt 1 von 4“).
 0:07 - ...    DER KÖRPER  eine Idee pro Takt, und das Bild wechselt mit jedem Takt.
-LETZTE 3 s    DIE AUFLÖSUNG liefern, was der Hook versprochen hat, dann der eine Aufruf.
+                          Jeder Takt legt nach, der stärkste kommt zuletzt.
+LETZTE 3 s    DIE AUFLÖSUNG liefern, was der Hook versprochen hat, dann der eine
+                          Aufruf, passend zum Ziel.
 LETZTER SATZ  DER LOOP    ein Wort aus dem Hook wiederholen, damit die zweite
                           Wiedergabe sauber anschließt.
 ```
@@ -89,14 +97,24 @@ das hört man in dem Moment, in dem jemand ihn laut sagt.
 
 ## Der Ablauf
 
-**1. Drei Hooks, nicht einer.** Geh mit der Idee durch `hooks.json`, wähle drei
-Formeln, die wirklich passen, und schreib zu jeder die gesprochene Zeile und
-die Bildschirmzeile. Verschiedene Formeln, nicht drei Umformulierungen
-derselben.
+**0. Das Ziel festlegen.** Speichern, Teilen, Folgen oder Lead, siehe
+`ziele.md`. Hat der Nutzer keins genannt, schlag eins vor und sag in einem
+Satz, warum. Das Ziel bestimmt, welche Formeln in Schritt 1 in Frage kommen,
+ob die Auflösung im Reel oder per DM kommt, und den Aufruf am Ende. Bei LEAD
+vorher klären, dass die DM wirklich verschickt wird.
 
-**2. Bewerten.** Die drei gesprochenen Zeilen in eine Datei, eine pro Zeile,
-dann `hookscore.py`. Zeig dem Nutzer das Ranking. Liegt der beste unter 50,
-hast du den Hook noch nicht, und kein Feinschliff ändert das.
+**1. Drei Hooks, nicht einer.** Geh mit der Idee und dem Ziel durch
+`hooks.json`, wähle drei Formeln, die wirklich passen, und schreib zu jeder die
+gesprochene Zeile, die Bildschirmzeile und den Einstieg von 0 bis 3 Sekunden
+im Format aus `erste-drei-sekunden.md`. Verschiedene Formeln, nicht drei
+Umformulierungen derselben.
+
+**2. Bewerten, zweimal.** Die drei gesprochenen Zeilen in eine Datei, eine pro
+Zeile, dann `hookscore.py`. Danach jeden Einstieg gegen die acht Prüfpunkte aus
+`erste-drei-sekunden.md` halten. Zeig dem Nutzer beides: Ranking und Prüfpunkte.
+Liegt der beste Hook unter 50, hast du den Hook noch nicht, und kein Feinschliff
+ändert das. Besteht ein Einstieg nicht alle acht Punkte, bau das Bild um, nicht
+den Satz.
 
 **3. Skript schreiben** auf dem Gewinner-Hook. Gesprochene Sprache, so wie der
 Nutzer wirklich redet. Kurze Sätze. Kein Satz, den er üben müsste.
@@ -113,7 +131,9 @@ eigene Liste mit Zeiten, dann:
 
 ```
 REEL FERTIG
+Ziel:       TEILEN, Aufruf „Schick das jemandem, der …“
 Hook:       #3 Das sagt dir keiner, Score 86 STARK
+Einstieg:   8/8 Prüfpunkte, Aussage landet bei 1,3 s
 Länge:      28,4 s über 9 Takte bei 150 wpm
 Bildschirm: 6 Karten
 Humanizer:  4 Artefakte entfernt, Mensch-Score 81 BESTANDEN
@@ -124,7 +144,8 @@ Antworte mit „ja“, um es zu loggen, oder sag mir, was sich ändern soll.
 
 **7. Nie veröffentlichen.** Dieser Skill liefert ein Skript. Der Nutzer dreht
 und postet es. Bei „ja“ hänge an `log.md` im Instagram-Ordner Datum, Hook-Formel
-und ersten Satz an, damit `/ig-audit` später eine Geschichte hat.
+und ersten Satz an, dazu das Ziel, damit `/ig-audit` später eine Geschichte hat
+und prüfen kann, ob das Reel sein eigenes Ziel erreicht hat.
 
 ## Bildschirmtext ist ein eigenes Skript
 
@@ -150,7 +171,10 @@ Schreib ihn immer getrennt. Er wird gelesen, bevor er gehört wird.
   sechs erreichen würdest.
 - **Mit jedem Takt das Bild wechseln.** Acht Sekunden starres Bild sind der
   Punkt, an dem Leute gehen, und `beats.py` markiert das.
-- **Ein Aufruf am Ende.** Ein Keyword kommentieren, speichern oder folgen. Einer.
+- **Ein Aufruf am Ende, passend zum Ziel.** Speichern, teilen, folgen oder ein
+  Keyword kommentieren. Einer.
+- **Jedes Versprechen einlösen.** Kündigt der Hook etwas an („Tag 6 hat alles
+  verändert“), kommt es am Ende, nicht in der Mitte und nicht gar nicht.
 - **Nie etwas erfinden.** Keine erfundenen Kennzahlen, Kunden, Umsätze oder
   Ergebnisse unter dem Namen des Nutzers, auch nicht als Platzhalter. Fehlt
   eine Zahl, bleibt `{{deine Zahl}}` im Skript stehen und du weist darauf hin.
@@ -167,17 +191,23 @@ Vorher zwei Jahre lang vier Stunden pro Woche nur Formatieren.
 ```
 
 ```
+ZIEL  TEILEN: Selbstständige schicken das an Kollegen, die noch formatieren.
+
 HOOKS  (bewertet mit hookscore.py)
   78  STARK    #1  Kosten-Geständnis  „Vier Stunden pro Woche hat mich das Formatieren
                                        gekostet. Zwei Jahre lang.“
                                        Bildschirm: 4 STD. PRO WOCHE. 2 JAHRE.
+                                       Einstieg: 0,0 s Zähler rattert von 0 auf
+                                       416 Std. hoch · 0,4 s „Vier Stunden …“ ·
+                                       1,3 s Zahl rastet ein, Karte erscheint
+                                       Prüfung 8/8
   61  OK       #5  Zeit-Kollaps       „Ein Angebot hat früher fünf Stunden gedauert.
                                        Heute zwanzig Minuten.“
                                        Bildschirm: 5 STD → 20 MIN
   38  SCHWACH  #9  Klau das           „Klau dir die Angebotsvorlage, die das geschafft hat.“
                                        Bildschirm: KLAU DIR DAS
 
-Ich würde #1 drehen: zwei Zahlen und ein Verlust in einem Atemzug. #5 ist nah
-dran: Bring eine Person hinein („hat mich früher fünf Stunden gekostet“) und
-bewerte neu.
+Ich würde #1 drehen: zwei Zahlen und ein Verlust in einem Atemzug, und der
+hochzählende Zähler gibt dem Auge ab Bild 0 etwas zu tun. #5 ist nah dran: Bring
+eine Person hinein („hat mich früher fünf Stunden gekostet“) und bewerte neu.
 ```

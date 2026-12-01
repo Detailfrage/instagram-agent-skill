@@ -1,7 +1,7 @@
 {
   "name": "instagram-agent",
   "description": "Dreizehn Claude-Skills für Instagram, komplett auf Deutsch: Reels mit bewertetem Hook und Taktplan, Nischen-Recherche, geprüfte Captions mit Werbekennzeichnung, Karussells, Stories, Profil-Score mit Impressum-Check, Wochenplan, Kommentare, DMs, Audits und ein Humanizer für deutsche Texte. Deutsche Bearbeitung des Originals von Jake Schincariol.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": {
     "name": "Jake Schincariol",
     "url": "https://opusjake.ai"
