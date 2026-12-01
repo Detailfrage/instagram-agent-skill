@@ -1,0 +1,828 @@
+{
+  "version": "2.0",
+  "language": "de",
+  "note": "Wortliste für humanize.py und detect.py, auf Deutsch. Ersetzungen bleiben grammatisch: Substantive werden durch Wörter mit gleichem Genus ersetzt, Adjektive mit \"stem\": true nehmen ihre Endung mit (nahtlosen -> reibungslosen), und Verbindungswörter am Satzanfang werden ersetzt statt gelöscht, weil Deutsch das Verb an zweiter Stelle braucht. Was sich nur durch Umbauen des Satzes reparieren lässt, steht unter structures und wird markiert, nicht umgeschrieben. Die Liste gehört dir: Benutzt du ein Wort wirklich selbst, nimm es raus. Die englische Liste liegt daneben in slop_en.json (--lexicon slop_en.json).",
+  "invisible": [
+    {
+      "cp": "U+200B",
+      "name": "ZERO WIDTH SPACE",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200C",
+      "name": "ZERO WIDTH NON-JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200D",
+      "name": "ZERO WIDTH JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+2060",
+      "name": "WORD JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+FEFF",
+      "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00AD",
+      "name": "SOFT HYPHEN",
+      "action": "delete"
+    },
+    {
+      "cp": "U+180E",
+      "name": "MONGOLIAN VOWEL SEPARATOR",
+      "action": "delete"
+    },
+    {
+      "cp": "U+061C",
+      "name": "ARABIC LETTER MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200E",
+      "name": "LEFT-TO-RIGHT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200F",
+      "name": "RIGHT-TO-LEFT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+E0000-U+E007F",
+      "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00A0",
+      "name": "NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+202F",
+      "name": "NARROW NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2009",
+      "name": "THIN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2007",
+      "name": "FIGURE SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2003",
+      "name": "EM SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2002",
+      "name": "EN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2063",
+      "name": "INVISIBLE SEPARATOR",
+      "action": "delete"
+    }
+  ],
+  "typographic": [
+    {
+      "from": "—",
+      "name": "EM DASH",
+      "to": ", "
+    },
+    {
+      "from": "–",
+      "name": "EN DASH",
+      "to": "-"
+    },
+    {
+      "from": "‘",
+      "name": "LEFT SINGLE QUOTE",
+      "to": "'"
+    },
+    {
+      "from": "’",
+      "name": "RIGHT SINGLE QUOTE",
+      "to": "'"
+    },
+    {
+      "from": "“",
+      "name": "LEFT DOUBLE QUOTE",
+      "to": "\""
+    },
+    {
+      "from": "”",
+      "name": "RIGHT DOUBLE QUOTE",
+      "to": "\""
+    },
+    {
+      "from": "…",
+      "name": "HORIZONTAL ELLIPSIS",
+      "to": "..."
+    },
+    {
+      "from": "′",
+      "name": "PRIME",
+      "to": "'"
+    },
+    {
+      "from": "·",
+      "name": "MIDDLE DOT",
+      "to": "-"
+    },
+    {
+      "from": "•",
+      "name": "BULLET",
+      "to": "-"
+    },
+    {
+      "from": "→",
+      "name": "RIGHTWARDS ARROW",
+      "to": "->"
+    },
+    {
+      "from": "„",
+      "name": "DOPPELTES ANFÜHRUNGSZEICHEN UNTEN",
+      "to": "\""
+    },
+    {
+      "from": "‚",
+      "name": "EINFACHES ANFÜHRUNGSZEICHEN UNTEN",
+      "to": "'"
+    },
+    {
+      "from": "»",
+      "name": "GUILLEMET RECHTS",
+      "to": "\""
+    },
+    {
+      "from": "«",
+      "name": "GUILLEMET LINKS",
+      "to": "\""
+    },
+    {
+      "from": "›",
+      "name": "EINFACHER GUILLEMET RECHTS",
+      "to": "'"
+    },
+    {
+      "from": "‹",
+      "name": "EINFACHER GUILLEMET LINKS",
+      "to": "'"
+    }
+  ],
+  "words": [
+    {
+      "find": "revolutioniert",
+      "replace": "verändert",
+      "family": "verbs"
+    },
+    {
+      "find": "revolutionieren",
+      "replace": "verändern",
+      "family": "verbs"
+    },
+    {
+      "find": "revolutionierte",
+      "replace": "veränderte",
+      "family": "verbs"
+    },
+    {
+      "find": "transformiert",
+      "replace": "verändert",
+      "family": "verbs"
+    },
+    {
+      "find": "transformieren",
+      "replace": "verändern",
+      "family": "verbs"
+    },
+    {
+      "find": "fungiert als",
+      "replace": "ist",
+      "family": "verbs"
+    },
+    {
+      "find": "fungieren als",
+      "replace": "sind",
+      "family": "verbs"
+    },
+    {
+      "find": "unterstreicht",
+      "replace": "zeigt",
+      "family": "verbs"
+    },
+    {
+      "find": "unterstreichen",
+      "replace": "zeigen",
+      "family": "verbs"
+    },
+    {
+      "find": "beleuchtet",
+      "replace": "zeigt",
+      "family": "verbs"
+    },
+    {
+      "find": "beleuchten",
+      "replace": "zeigen",
+      "family": "verbs"
+    },
+    {
+      "find": "maximieren",
+      "replace": "steigern",
+      "family": "verbs"
+    },
+    {
+      "find": "maximiert",
+      "replace": "steigert",
+      "family": "verbs"
+    },
+    {
+      "find": "leveragen",
+      "replace": "nutzen",
+      "family": "verbs"
+    },
+    {
+      "find": "geleveragt",
+      "replace": "genutzt",
+      "family": "verbs"
+    },
+    {
+      "find": "entfesseln",
+      "replace": "nutzen",
+      "family": "verbs"
+    },
+    {
+      "find": "entfesselt",
+      "replace": "nutzt",
+      "family": "verbs"
+    },
+    {
+      "find": "Gamechanger",
+      "replace": "Durchbruch",
+      "family": "nouns"
+    },
+    {
+      "find": "Game-Changer",
+      "replace": "Durchbruch",
+      "family": "nouns"
+    },
+    {
+      "find": "Game Changer",
+      "replace": "Durchbruch",
+      "family": "nouns"
+    },
+    {
+      "find": "Mehrwert",
+      "replace": "Nutzen",
+      "family": "nouns"
+    },
+    {
+      "find": "Herausforderungen",
+      "replace": "Probleme",
+      "family": "nouns"
+    },
+    {
+      "find": "Herausforderung",
+      "replace": "Schwierigkeit",
+      "family": "nouns"
+    },
+    {
+      "find": "Synergieeffekte",
+      "replace": "Vorteile",
+      "family": "nouns"
+    },
+    {
+      "find": "Paradigmenwechsel",
+      "replace": "Umbruch",
+      "family": "nouns"
+    },
+    {
+      "find": "Quantensprung",
+      "replace": "Durchbruch",
+      "family": "nouns"
+    },
+    {
+      "find": "nahtlos",
+      "replace": "reibungslos",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "innovativ",
+      "replace": "neu",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "bahnbrechend",
+      "replace": "neu",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "revolutionär",
+      "replace": "neu",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "wegweisend",
+      "replace": "neu",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "zukunftsweisend",
+      "replace": "neu",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "hochmodern",
+      "replace": "neu",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "maßgeschneidert",
+      "replace": "passend",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "essenziell",
+      "replace": "wichtig",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "essentiell",
+      "replace": "wichtig",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "unerlässlich",
+      "replace": "nötig",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "facettenreich",
+      "replace": "vielseitig",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "ganzheitlich",
+      "replace": "vollständig",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "transformativ",
+      "replace": "wirksam",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "robust",
+      "replace": "stabil",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "zielgerichtet",
+      "replace": "gezielt",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "vollumfänglich",
+      "replace": "ganz",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "kraftvoll",
+      "replace": "stark",
+      "family": "adjectives",
+      "stem": true
+    },
+    {
+      "find": "darüber hinaus",
+      "replace": "außerdem",
+      "family": "connectives"
+    },
+    {
+      "find": "des Weiteren",
+      "replace": "außerdem",
+      "family": "connectives"
+    },
+    {
+      "find": "nichtsdestotrotz",
+      "replace": "trotzdem",
+      "family": "connectives"
+    },
+    {
+      "find": "letztendlich",
+      "replace": "am Ende",
+      "family": "connectives"
+    },
+    {
+      "find": "schlussendlich",
+      "replace": "am Ende",
+      "family": "connectives"
+    },
+    {
+      "find": "folglich",
+      "replace": "deshalb",
+      "family": "connectives"
+    },
+    {
+      "find": "insbesondere",
+      "replace": "vor allem",
+      "family": "connectives"
+    },
+    {
+      "find": "im Wesentlichen",
+      "replace": "im Grunde",
+      "family": "connectives"
+    },
+    {
+      "find": "zweifellos",
+      "replace": "sicher",
+      "family": "connectives"
+    },
+    {
+      "find": "zweifelsohne",
+      "replace": "sicher",
+      "family": "connectives"
+    },
+    {
+      "find": "diesbezüglich",
+      "replace": "dazu",
+      "family": "connectives"
+    },
+    {
+      "find": "somit",
+      "replace": "also",
+      "family": "connectives"
+    },
+    {
+      "find": "ferner",
+      "replace": "außerdem",
+      "family": "connectives"
+    },
+    {
+      "find": "gleichermaßen",
+      "replace": "genauso",
+      "family": "connectives"
+    },
+    {
+      "find": "in der Tat",
+      "replace": "tatsächlich",
+      "family": "connectives"
+    }
+  ],
+  "phrases": [
+    {
+      "find": "in der heutigen schnelllebigen Welt",
+      "replace": "heute",
+      "family": "openers"
+    },
+    {
+      "find": "in der heutigen digitalen Welt",
+      "replace": "heute",
+      "family": "openers"
+    },
+    {
+      "find": "in der heutigen Zeit",
+      "replace": "heute",
+      "family": "openers"
+    },
+    {
+      "find": "in der heutigen digitalen Landschaft",
+      "replace": "heute",
+      "family": "openers"
+    },
+    {
+      "find": "im heutigen digitalen Zeitalter",
+      "replace": "heute",
+      "family": "openers"
+    },
+    {
+      "find": "im digitalen Zeitalter",
+      "replace": "heute",
+      "family": "openers"
+    },
+    {
+      "find": "in der digitalen Landschaft",
+      "replace": "online",
+      "family": "openers"
+    },
+    {
+      "find": "lass uns eintauchen",
+      "replace": "los geht's",
+      "family": "openers"
+    },
+    {
+      "find": "lasst uns eintauchen",
+      "replace": "los geht's",
+      "family": "openers"
+    },
+    {
+      "find": "tauchen wir ein",
+      "replace": "los geht's",
+      "family": "openers"
+    },
+    {
+      "find": "tauchen wir tiefer ein",
+      "replace": "schauen wir genauer hin",
+      "family": "openers"
+    },
+    {
+      "find": "tiefer eintauchen",
+      "replace": "genauer hinschauen",
+      "family": "openers"
+    },
+    {
+      "find": "ohne Umschweife",
+      "replace": "",
+      "family": "openers"
+    },
+    {
+      "find": "auf das nächste Level heben",
+      "replace": "verbessern",
+      "family": "nouns"
+    },
+    {
+      "find": "aufs nächste Level heben",
+      "replace": "verbessern",
+      "family": "nouns"
+    },
+    {
+      "find": "auf das nächste Level bringen",
+      "replace": "verbessern",
+      "family": "nouns"
+    },
+    {
+      "find": "aufs nächste Level bringen",
+      "replace": "verbessern",
+      "family": "nouns"
+    },
+    {
+      "find": "auf ein neues Level heben",
+      "replace": "verbessern",
+      "family": "nouns"
+    },
+    {
+      "find": "auf das nächste Level",
+      "replace": "eine Stufe höher",
+      "family": "nouns"
+    },
+    {
+      "find": "aufs nächste Level",
+      "replace": "eine Stufe höher",
+      "family": "nouns"
+    },
+    {
+      "find": "auf ein neues Level",
+      "replace": "eine Stufe höher",
+      "family": "nouns"
+    },
+    {
+      "find": "next level",
+      "replace": "richtig gut",
+      "family": "nouns"
+    },
+    {
+      "find": "dein volles Potenzial entfalten",
+      "replace": "das Beste aus dir herausholen",
+      "family": "nouns"
+    },
+    {
+      "find": "dein volles Potenzial ausschöpfen",
+      "replace": "das Beste aus dir herausholen",
+      "family": "nouns"
+    },
+    {
+      "find": "der Schlüssel zum Erfolg",
+      "replace": "das Wichtigste",
+      "family": "nouns"
+    },
+    {
+      "find": "von unschätzbarem Wert",
+      "replace": "sehr wertvoll",
+      "family": "nouns"
+    },
+    {
+      "find": "spielt eine entscheidende Rolle",
+      "replace": "ist wichtig",
+      "family": "nouns"
+    },
+    {
+      "find": "spielen eine entscheidende Rolle",
+      "replace": "sind wichtig",
+      "family": "nouns"
+    },
+    {
+      "find": "spielt eine zentrale Rolle",
+      "replace": "ist zentral",
+      "family": "nouns"
+    },
+    {
+      "find": "spielen eine zentrale Rolle",
+      "replace": "sind zentral",
+      "family": "nouns"
+    },
+    {
+      "find": "Synergien nutzen",
+      "replace": "zusammenarbeiten",
+      "family": "nouns"
+    },
+    {
+      "find": "das Herzstück",
+      "replace": "der Kern",
+      "family": "nouns"
+    },
+    {
+      "find": "dem Herzstück",
+      "replace": "dem Kern",
+      "family": "nouns"
+    },
+    {
+      "find": "des Herzstücks",
+      "replace": "des Kerns",
+      "family": "nouns"
+    },
+    {
+      "find": "die Key Takeaways",
+      "replace": "das Wichtigste",
+      "family": "nouns"
+    },
+    {
+      "find": "Key Takeaways",
+      "replace": "Das Wichtigste",
+      "family": "nouns"
+    },
+    {
+      "find": "lass es mich in den Kommentaren wissen",
+      "replace": "schreib's in die Kommentare",
+      "family": "closers"
+    },
+    {
+      "find": "lasst es mich in den Kommentaren wissen",
+      "replace": "schreibt's in die Kommentare",
+      "family": "closers"
+    },
+    {
+      "find": "in diesem Sinne",
+      "replace": "also",
+      "family": "closers"
+    },
+    {
+      "find": "der Algorithmus liebt",
+      "replace": "Instagram zeigt eher",
+      "family": "instagram"
+    },
+    {
+      "find": "der Algorithmus belohnt",
+      "replace": "Instagram zeigt eher",
+      "family": "instagram"
+    }
+  ],
+  "structures": [
+    {
+      "id": "nicht-nur",
+      "regex": "(?i)\\bnicht nur\\b[^.!?\\n]{2,80}\\bsondern auch\\b",
+      "name": "„Nicht nur X, sondern auch Y“",
+      "fix": "Sag die eine Sache, die du meinst. Oder mach zwei Sätze daraus."
+    },
+    {
+      "id": "ist-nicht-nur",
+      "regex": "(?i)\\b(?:das|es) ist nicht (?:nur|einfach|bloß)\\b[^.!?\\n]{2,60}[,.–-]\\s*(?:es|das) ist\\b",
+      "name": "„Es ist nicht nur X, es ist Y“",
+      "fix": "Sag, was es ist. Die Hälfte mit „nicht nur“ streichen."
+    },
+    {
+      "id": "geht-nicht-um",
+      "regex": "(?i)\\bes geht nicht (?:nur |einfach )?(?:um|darum)\\b[^.!?\\n]{2,60}[.,!]\\s*(?:es geht|sondern)\\b",
+      "name": "„Es geht nicht um X. Es geht um Y.“",
+      "fix": "Fang mit Y an. Der Aufbau mit X ist Anlauf."
+    },
+    {
+      "id": "wichtig-zu-beachten",
+      "regex": "(?i)\\bes ist (?:wichtig|entscheidend|wesentlich|erwähnenswert|kein geheimnis),? (?:zu (?:beachten|betonen|erwähnen|verstehen|wissen),? )?(?:dass|zu)\\b",
+      "name": "„Es ist wichtig zu beachten, dass …“",
+      "fix": "Einleitung streichen und den Satz neu bauen. Nicht nur löschen: Nach „dass“ steht das Verb am Ende, der Rest wäre kein Hauptsatz."
+    },
+    {
+      "id": "zusammenfassend",
+      "regex": "(?im)^\\s*(?:zusammenfassend|abschließend lässt sich|alles in allem)\\b",
+      "name": "Aufsatz-Schluss",
+      "fix": "Streichen. Der letzte Satz ist der Schluss, er braucht keine Ankündigung."
+    },
+    {
+      "id": "welt-in-der",
+      "regex": "(?i)\\bin einer welt,? in der\\b",
+      "name": "„In einer Welt, in der …“",
+      "fix": "Sag, was heute konkret anders ist, mit einem Beispiel."
+    },
+    {
+      "id": "das-ergebnis",
+      "regex": "(?im)^\\s*(?:und )?(?:das ergebnis|der clou|der haken|das beste daran|die lösung|der twist)\\?\\s*$",
+      "name": "Ein-Wort-Fragezeile („Das Ergebnis?“)",
+      "fix": "Sag das Ergebnis direkt. Die Fragezeile ist inszenierte Spannung."
+    },
+    {
+      "id": "gelernt",
+      "regex": "(?i)\\b(?:hier ist,? was ich gelernt habe|das (?:habe|hab) ich (?:daraus )?gelernt\\s*:|meine (?:key )?learnings?\\s*:)",
+      "name": "„Das habe ich gelernt:“",
+      "fix": "Fang mit der wichtigsten Erkenntnis selbst an."
+    },
+    {
+      "id": "dreier",
+      "regex": "\\b[\\wäöüß]+, [\\wäöüß]+ und [\\wäöüß]+[.!]",
+      "name": "Dreier-Aufzählung",
+      "fix": "Nimm das stärkste der drei Wörter, oder zwei. Drei klingt nach Formel."
+    },
+    {
+      "id": "rakete",
+      "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
+      "name": "Raketen-/Feuer-/Glühbirnen-/Funkel-/Dart-Emoji",
+      "fix": "Streichen. Diese fünf sind die Unterschrift generierter Posts."
+    },
+    {
+      "id": "hashtag-wand",
+      "regex": "(?:#[\\wäöüß]+[ \\t]*){5,}",
+      "name": "Hashtag-Wand (5+)",
+      "fix": "Höchstens fünf, besser drei, als Themen-Etiketten."
+    },
+    {
+      "id": "als-ki",
+      "regex": "(?i)\\bals (?:eine? )?(?:ki|künstliche intelligenz) (?:kann|habe|bin|verfüge)\\b|\\bals sprachmodell\\b",
+      "name": "Modell spricht über sich",
+      "fix": "Löschen."
+    },
+    {
+      "id": "engagement-koeder",
+      "regex": "(?im)(?:stimmt's\\?|was meinst du\\?|was denkst du\\?|wer kennt's\\?|wer kennt das\\?|bin ich (?:der|die) einzige\\?|seht ihr das auch so\\?|wer ist dabei\\?)\\s*$",
+      "name": "Reflex-Köder am Ende",
+      "fix": "Stell eine Frage, die man nur beantworten kann, wenn man den Post gelesen hat."
+    },
+    {
+      "id": "scroll-stopp",
+      "regex": "(?im)^\\s*(?:stopp?[,!.]?\\s*(?:nicht )?(?:weiter)?scroll|hör auf zu scrollen|nicht (?:weiter)?scrollen|scroll nicht weiter|warte[,.!]? nicht (?:weiter)?scrollen)",
+      "name": "„Hör auf zu scrollen“-Einstieg",
+      "fix": "Streichen und mit dem Ergebnis anfangen."
+    },
+    {
+      "id": "in-diesem-video",
+      "regex": "(?i)\\b(?:in diesem (?:video|reel|beitrag|post)|im heutigen (?:video|reel|beitrag)|heute zeig(?:e)? ich (?:dir|euch)|ich zeig(?:e)? (?:dir|euch) heute)\\b",
+      "name": "Video-Vorrede („In diesem Video zeige ich euch …“)",
+      "fix": "Streichen. Das Video beginnt beim Ergebnis."
+    },
+    {
+      "id": "emoji-liste",
+      "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF✅➡⬅✔✨]\\s*\\S",
+      "name": "Emoji als Aufzählungszeichen",
+      "fix": "Bindestriche oder ganze Sätze."
+    },
+    {
+      "id": "großbuchstaben",
+      "regex": "\\b[A-ZÄÖÜ]{3,}\\b(?:\\s+\\b[A-ZÄÖÜ]{3,}\\b){2,}",
+      "name": "Drei oder mehr geschriene Wörter am Stück",
+      "fix": "Ein Wort betonen, nicht drei."
+    },
+    {
+      "id": "follow-koeder",
+      "regex": "(?i)\\b(?:folg(?:e|t)? (?:mir |uns )?für mehr|markier(?:e|t)? (?:jemanden|eine person|deine?n? \\w+),? (?:der|die|den|dem)|doppelklick(?:e)?,? wenn|teile? (?:das|den beitrag),? wenn|kommentier(?:e)?,? wenn du)\\b",
+      "name": "Reflex-Köder („Folge mir für mehr“, „Markiere jemanden, der …“)",
+      "fix": "Ein konkreter Aufruf, der zum Inhalt passt, oder keiner."
+    },
+    {
+      "id": "hoffe-hilft",
+      "regex": "(?i)\\bich hoffe,? (?:das|dieser beitrag|dieses video|der beitrag) (?:hilft|hat (?:dir|euch) geholfen|war hilfreich)\\b",
+      "name": "Höflicher KI-Schluss („Ich hoffe, das hilft“)",
+      "fix": "Streichen. Wenn es hilft, merken sie es."
+    },
+    {
+      "id": "passiv-empfohlen",
+      "regex": "(?i)\\bes (?:wird|werden) (?:empfohlen|angeraten|davon ausgegangen)\\b",
+      "name": "Unpersönliches Passiv („Es wird empfohlen …“)",
+      "fix": "Sag, wer es empfiehlt. Am besten: du."
+    }
+  ]
+}

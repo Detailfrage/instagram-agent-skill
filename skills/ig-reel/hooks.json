@@ -1,0 +1,492 @@
+{
+  "version": "2.0",
+  "language": "de",
+  "note": "26 Hook-Formeln für Reels. Ein Reel hat zwei Hooks, die gleichzeitig zünden, und es ist nicht derselbe Satz: das Erste, was du sagst, und das Erste, was auf dem Bildschirm steht. Der gesprochene Hook hat etwa zwei Sekunden, der Bildschirm-Hook etwa eine, weil er gelesen wird, bevor er gehört wird. Jede Formel hat eine Vorlage, ein ausgefülltes Beispiel, die Bildschirm-Version, wofür sie gut ist und woran sie meistens scheitert. Dazu ein Erkennungsmuster `match`, damit dieselben Begriffe auch einen Hook benennen können, den man irgendwo findet. Die Muster werden in `classify_order` durchlaufen, das Spezifischste zuerst, ohne Groß-/Kleinschreibung. Die Beispiele sind Muster, keine Fakten: Keine Zahl daraus gehört in ein Skript des Nutzers. Unter `en` stehen die englischen Originale, damit /ig-viral auch englische Hooks aus Nachbar-Nischen benennen kann.",
+  "rules": [
+    "Gesprochene Zeile und Bildschirmzeile getrennt schreiben. Auf dem Bildschirm steht die kürzere, direktere: höchstens sechs Wörter und rund 25 Zeichen pro Zeile, keine Satzzeichen, die sie nicht braucht.",
+    "Kein Vorlauf. Das Video beginnt bei dem Satz, den du sonst in Sekunde sechs erreichen würdest.",
+    "Sag die Zahl. „Viel“ ist keine Zahl und „so viel Zeit“ auch nicht.",
+    "Das erste Bild ist auch ein Hook. Ein starrer Talking Head bei 0:00 ohne Bewegung und ohne Text verschenkt drei Hooks auf einmal.",
+    "Wenn der Hook für jeden anderen in deiner Nische funktionieren würde, ist es nicht dein Hook. Pack das hinein, was nur du sagen kannst.",
+    "Ein Hook verspricht etwas. Löse es vor der Hälfte ein, sonst gibst du die gekaufte Aufmerksamkeit wieder her.",
+    "Direkt auf Deutsch schreiben, nicht übersetzen. Ein wörtlich übersetzter Hook klingt sofort nach Übersetzung.",
+    "Das Gewicht nach vorn. Deutsch schiebt das Verb in Nebensätzen ans Ende („…, dass deine Reels floppen werden“). Zieh die Zahl oder das Spannungswort vor das Komma oder nimm zwei Hauptsätze statt eines dass-Satzes.",
+    "Lange zusammengesetzte Wörter sprengen Bildschirmkarten. Aufbrechen oder Ziffern und Kurzformen nehmen: „5 STD → 20 MIN“ statt „FÜNF STUNDEN STATT ZWANZIG MINUTEN“.",
+    "Zahlen gesprochen so, wie man sie sagt; auf dem Bildschirm als Ziffern im deutschen Format: 18.000 €, 33 %.",
+    "Du-Form, außer voice.md sagt Sie. Kein Wechsel innerhalb eines Reels.",
+    "Anglizismen nur, wenn der Nutzer sie selbst vor der Kamera sagt (Reel, Caption, Views, Leads). voice.md entscheidet.",
+    "Leerlauf-Einstiege streichen: „Hey Leute“, „Heute zeige ich euch“, „In diesem Video“, „Kennt ihr das?“, „Also,“, „Ich wollte mal“."
+  ],
+  "hooks": [
+    {
+      "id": 1,
+      "name": "Kosten-Geständnis",
+      "template": "{Konkreter Betrag} hat mich {ein Fehler} gekostet.",
+      "example": "18.000 Euro hat mich eine fehlende Vertragsklausel gekostet.",
+      "on_screen": "18.000 € FEHLER",
+      "best_for": "Vertrauen, schnell. Leute schauen die Videos zu Ende, in denen du derjenige bist, der schlecht dasteht.",
+      "trap": "Eine erfundene Kosten-Angabe. „Es hat mich meinen Seelenfrieden gekostet“ ist keine Zahl, und das hört jeder.",
+      "match": "\\d[\\d.,]*\\s?(?:€|euro\\b|tsd\\b|k\\b)[^.!?]{0,60}\\bgekostet\\b|\\b(?:hat|haben|hatte) (?:mich|uns|ihn|sie)\\b[^.!?]{0,50}\\bgekostet\\b|\\bkostet(?:e)? (?:mich|uns)\\b|\\bverloren\\b[^.!?]{0,25}\\d[\\d.,]*\\s?(?:€|euro\\b)",
+      "en": {
+        "name": "Cost Confession",
+        "template": "{Specific amount} is what {one mistake} cost me.",
+        "example": "$18,000 is what one missing clause cost me.",
+        "on_screen": "$18,000 MISTAKE",
+        "match": "\\$\\s?\\d[\\d,]*\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,20}\\$\\s?\\d"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Negativ-Befehl",
+      "template": "Hör auf, {übliche Handlung}. Mach stattdessen {Alternative}.",
+      "example": "Hör auf, dreimal am Tag zu posten. Poste zweimal und antworte eine Stunde lang auf jeden Kommentar.",
+      "on_screen": "HÖR AUF, TÄGLICH ZU POSTEN",
+      "best_for": "Saves und Diskussionen. Ein Imperativ bekommt Aufmerksamkeit, die eine Feststellung nicht bekommt.",
+      "trap": "Leuten etwas verbieten, das niemand tut. Die Gewohnheit muss eine sein, die der Zuschauer bei sich selbst wiedererkennt.",
+      "match": "^\\s*(?:hör|hört|hören sie) auf\\b|^\\s*(?:stopp?|niemals|lass das|vergiss)\\b|\\bhör auf (?:zu|mit|damit)\\b|\\b(?:mach|tu|kauf|poste|schreib|sag) (?:das )?(?:nie|nicht mehr|bloß nicht|bitte nicht)\\b|\\bkündige (?:deinen|dein|deine)\\b",
+      "en": {
+        "name": "Negative Command",
+        "template": "Stop {common action}. Do {alternative} instead.",
+        "example": "Stop posting three times a day. Post twice and reply to every comment for an hour.",
+        "on_screen": "STOP POSTING DAILY",
+        "match": "^\\s*(?:stop|quit|never|don'?t|dont|please)\\b[^.!?]{0,30}\\b(?:do|be|make|buy|use|start|say|post|send|take|charge)?\\b|\\b(?:do not|don'?t|dont|never) (?:do|be|make|buy|use|start|say|post|take)\\b|\\bquit your\\b"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Das sagt dir keiner",
+      "template": "Keiner sagt dir, dass {unbequeme Wahrheit über das, was sie wollen}.",
+      "example": "Keiner sagt dir, dass deine ersten 30 Reels floppen werden.",
+      "on_screen": "DEINE ERSTEN 30 FLOPPEN",
+      "best_for": "Neues Publikum. Es macht dich zu der Person, die das Unausgesprochene sagt.",
+      "trap": "Eine Wahrheit wählen, die ohnehin jeder sagt. Wenn die Kommentare zustimmen, bevor du fertig bist, war es kein Geheimnis.",
+      "match": "\\b(?:niemand|keiner|kein mensch)\\b[^.!?]{0,15}\\b(?:sagt|erzählt|verrät|spricht|redet|zeigt|erklärt|sagte|erzählte)\\b|\\bwas (?:dir )?(?:niemand|keiner) (?:sagt|erzählt|verrät)\\b|\\bdas sagt (?:dir )?(?:niemand|keiner)\\b|\\bworüber (?:niemand|keiner) (?:spricht|redet)\\b",
+      "en": {
+        "name": "Nobody Tells You",
+        "template": "Nobody tells you that {uncomfortable truth about the thing they want}.",
+        "example": "Nobody tells you that your first 30 reels are supposed to flop.",
+        "on_screen": "YOUR FIRST 30 WILL FLOP",
+        "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Der Ersatz",
+      "template": "{Dieses Ding} hat {teures Ding} für {Preis} ersetzt.",
+      "example": "Ein 12-Euro-Tool hat meinen Cutter ersetzt. Der lag bei 2.000 Euro im Monat.",
+      "on_screen": "2.000 € → 12 €",
+      "best_for": "Demos und Tool-Videos. Der Preisunterschied erledigt die Arbeit.",
+      "trap": "Den Ersatz übertreiben. Wenn es 60 % der Arbeit ersetzt hat, sag 60 %, sonst sagen es die Kommentare für dich.",
+      "match": "\\bersetzt\\b[^.!?]{0,60}\\d|\\d[^.!?]{0,60}\\bersetzt\\b|\\b(?:an)?statt (?:\\w+ )?(?:zu )?(?:bezahlen|zahlen|einzustellen|einstellen)\\b",
+      "en": {
+        "name": "The Replacement",
+        "template": "{This thing} replaced {expensive thing} for {price}.",
+        "example": "This $12 tool replaced the editor I was paying $2,000 a month.",
+        "on_screen": "$2,000 -> $12",
+        "match": "\\breplaced?\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breplaced?\\b|\\binstead of (?:paying|hiring)\\b"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Zeit-Kollaps",
+      "template": "{Aufgabe} hat früher {lange Zeit} gedauert. Heute sind es {kurze Zeit}.",
+      "example": "Ein Angebot hat früher fünf Stunden gedauert. Heute sind es zwanzig Minuten.",
+      "on_screen": "5 STUNDEN → 20 MIN",
+      "best_for": "Prozess-Videos, bei denen der Gewinn die Geschwindigkeit ist. Liest sich auf dem Bildschirm sofort.",
+      "trap": "Ein Verhältnis, das niemand glaubt. 40 Stunden auf 4 Sekunden wird als Lüge behandelt, selbst wenn es stimmt.",
+      "match": "\\bfrüher\\b[^.!?]{0,60}\\b(?:gedauert|gebraucht|dauerte|brauchte)\\b|\\b(?:heute|jetzt) (?:sind es|dauert es|brauche ich|nur noch)\\b|\\b(?:dauert|brauche|braucht) (?:es |ich |das )?(?:nur noch )?\\d+\\s*(?:sek|sekunden|min|minuten|std|stunden)\\b|\\bnur noch (?:\\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|fünfzehn|zwanzig|dreißig|fünfzig|hundert)\\s*(?:sek|sekunden|min|minuten|std|stunden)\\b",
+      "en": {
+        "name": "Time Collapse",
+        "template": "This used to take me {long time}. It now takes {short time}.",
+        "example": "Proposals used to take me five hours. They take twenty minutes now.",
+        "on_screen": "5 HOURS -> 20 MIN",
+        "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|second|min|minute|hour|hr)"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Der Beleg",
+      "template": "Ich habe {N Tage} lang {Sache gemacht}. Hier sind die echten Zahlen.",
+      "example": "Ich habe 60 Tage lang jeden Tag ein Reel gepostet. Hier sind die echten Zahlen.",
+      "on_screen": "60 TAGE. ECHTE ZAHLEN.",
+      "best_for": "Experimente. Passt zu einer Bildschirmaufnahme des echten Dashboards, und genau die ist der ganze Wert.",
+      "trap": "Den Bildschirm nicht zeigen. Ein Zahlen-Video ohne Bildschirmaufnahme ist nur eine Zahlen-Behauptung.",
+      "match": "\\b(?:\\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|fünfzehn|zwanzig|dreißig|fünfzig|hundert)\\s+(?:tage|wochen|monate|jahre)\\s+lang\\b|\\bhier sind (?:die|meine) (?:echten |ehrlichen |genauen )?zahlen\\b|\\b(?:ich|wir) (?:habe|haben|hab)\\b[^.!?]{0,40}\\b(?:\\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|fünfzehn|zwanzig|dreißig|fünfzig|hundert)\\s+(?:tage|wochen|monate)\\b",
+      "en": {
+        "name": "The Receipt",
+        "template": "I {did thing} for {N days}. Here are the actual numbers.",
+        "example": "I posted one reel a day for 60 days. Here is what it did to my DMs.",
+        "on_screen": "60 DAYS. REAL NUMBERS.",
+        "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,30}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\bnumbers\\b|\\bwe(?:'ll| will)? do \\$\\s?\\d"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Falsch gemacht, nicht deine Schuld",
+      "template": "Du machst {Sache} falsch, und es ist nicht deine Schuld. {Die Lösung}.",
+      "example": "Du schreibst deine Captions falsch, und es ist nicht deine Schuld. Instagram versteckt alles nach der ersten Zeile.",
+      "on_screen": "DEINE CAPTION WIRD ABGESCHNITTEN",
+      "best_for": "Erklär-Videos. Das „nicht deine Schuld“ verhindert, dass es wie eine Beleidigung klingt, und genau daran scheitert diese Formel sonst.",
+      "trap": "Die Entlastung weglassen. „Du machst das falsch“ allein lässt die Leute gehen statt lernen.",
+      "match": "\\b(?:größte|häufigste|typische|klassische)n? fehler\\b|\\bfehler,? (?:den|die|das) (?:alle|viele|jeder|du|ich)\\b|\\bdu (?:machst|schreibst|postest|nutzt|benutzt|planst|filmst)\\b[^.!?]{0,40}\\bfalsch\\b|\\b(?:machst|macht|mache) (?:es|das|du das|ihr das) falsch\\b|\\bnicht deine schuld\\b",
+      "en": {
+        "name": "Wrong Way, Right Way",
+        "template": "You are doing {thing} wrong, and it is not your fault. {The fix}.",
+        "example": "You are writing captions wrong, and it is not your fault. Instagram hides everything after line one.",
+        "on_screen": "YOUR CAPTIONS ARE CUT",
+        "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i)\\b|\\byou'?(?:re| are) doing\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Insider-Leak",
+      "template": "Ich war {N Jahre} {mittendrin}. Das hier haben wir nie laut gesagt.",
+      "example": "Ich habe sechs Jahre lang Agentur-Retainer verkauft. Das hier stand nie im Angebot.",
+      "on_screen": "6 JAHRE VON INNEN",
+      "best_for": "Autorität ohne Lebenslauf-Folie. Funktioniert nur, wenn die Jahre echt sind.",
+      "trap": "Ein Geheimnis versprechen und die Broschüre liefern. Die Kommentare sind dabei gnadenlos.",
+      "match": "\\b(?:ich|wir) (?:war|waren|habe|hab|arbeite|arbeitete|bin)\\b[^.!?]{0,40}\\b(?:\\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|fünfzehn|zwanzig|dreißig|fünfzig|hundert)\\s*\\+?\\s*jahre?n?\\b|\\b(?:haben|hätten) wir nie (?:gesagt|erzählt|gezeigt)\\b|\\bwas (?:wir|die) (?:euch|dir|kunden) nie (?:sagen|erzählen)\\b|\\bstand nie im\\b",
+      "en": {
+        "name": "Insider Leak",
+        "template": "I spent {N years} {inside the thing}. Here is what we never said out loud.",
+        "example": "I spent six years selling agency retainers. Here is what we never put in the proposal.",
+        "on_screen": "6 YEARS INSIDE",
+        "match": "\\bi (?:spent|worked|ran|was|have been)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*years?\\b|\\bwe never (?:told|said|showed)\\b|\\bnobody (?:puts|tells you about)\\b|\\bi (?:sell|sold|run)\\b[^.!?]*\\$\\s?\\d"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Klau das",
+      "template": "Klau dir {Vorlage}. Ich habe {Zeit} gebraucht, bis sie saß.",
+      "example": "Klau dir diese Follow-up-Mail mit vier Zeilen. Ich habe zwei Jahre und viele tote Leads dafür gebraucht.",
+      "on_screen": "KLAU DIR DAS",
+      "best_for": "Saves und Sends, die beiden Kennzahlen, die die Reichweite am stärksten bewegen.",
+      "trap": "Die Vorlage ist nicht auf dem Bildschirm. Wenn man keinen Screenshot machen kann, gibt es nichts zu klauen.",
+      "match": "^\\s*(?:klau|klaut|kopier|kopiere|schnapp)\\b|\\b(?:klau|kopier|nimm) dir (?:diese[nrs]?|das|meine[nrs]?)\\b|^\\s*(?:hier ist|das ist) (?:meine?|die|das) (?:exakte|genaue|komplette)\\b",
+      "en": {
+        "name": "The Steal",
+        "template": "Steal this {artifact}. It took me {time} to get right.",
+        "example": "Steal this four-line follow-up. It took me two years and a lot of dead leads.",
+        "on_screen": "STEAL THIS",
+        "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Wenn du …, dann schau",
+      "template": "Wenn du {konkrete Situation}, lösen die nächsten {kurze Zeit} das.",
+      "example": "Wenn deine Reels Views bekommen, aber keine Follower, lösen die nächsten 40 Sekunden das.",
+      "on_screen": "VIEWS, ABER KEINE FOLLOWER?",
+      "best_for": "Hart qualifizieren. Weniger Leute bleiben, aber die, die bleiben, kaufen.",
+      "trap": "Eine Situation, die so breit ist, dass sie niemanden qualifiziert. „Wenn du wachsen willst“ ist keine Situation.",
+      "match": "^\\s*(?:wenn|falls) (?:du|deine?|dein|ihr|eure?|ich|wir|meine?|sie)\\b",
+      "en": {
+        "name": "If This, Then Watch",
+        "template": "If you {specific situation}, this {short time} fixes it.",
+        "example": "If your reels get views and no followers, the next 40 seconds fix it.",
+        "on_screen": "VIEWS BUT NO FOLLOWERS?",
+        "match": "^\\s*if (?:you|i|we|your|my|they)\\b"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Liste mit Favorit",
+      "template": "{N} {Dinge}, die {Ergebnis}. Nummer {k} macht fast keiner.",
+      "example": "Fünf Caption-Änderungen, die deine Saves verdoppeln. Nummer vier macht fast keiner.",
+      "on_screen": "5 ÄNDERUNGEN. #4 IST ES.",
+      "best_for": "Halten durch die Mitte: Ein genannter Favorit gibt den Leuten einen Grund, über Punkt drei hinaus zu bleiben.",
+      "trap": "Mehr als sieben Punkte. Niemand glaubt dir, dass du neun gute hast, und du hast sie auch nicht.",
+      "match": "^\\s*(?:hier sind\\s+)?(?:\\d+|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\\s+\\w+|\\bnummer (?:\\d+|eins|zwei|drei|vier|fünf|sechs|sieben)\\b",
+      "en": {
+        "name": "Numbered With A Favourite",
+        "template": "{N} {things} that {outcome}. Number {k} is the one nobody uses.",
+        "example": "Five caption edits that double saves. Number four is the one nobody does.",
+        "on_screen": "5 EDITS. #4 IS THE ONE.",
+        "match": "^\\s*(?:here are\\s+)?\\d+\\s+\\w+|\\bnumber \\d+\\b|\\b(?:three|four|five|seven|ten)\\s+\\w+\\s+(?:every|that|you)\\b"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Der Einwand",
+      "template": "„{Einwand, den sie wirklich sagen}.“ Okay. Hier ist die Version, die trotzdem funktioniert.",
+      "example": "„Ich will nicht vor die Kamera.“ Okay. Hier ist die Version ohne Gesicht, die trotzdem verkauft.",
+      "on_screen": "„ICH HASSE DIE KAMERA“",
+      "best_for": "Verkaufen an die, die schon einmal Nein gesagt haben.",
+      "trap": "Den Einwand erfinden. Nimm ihn wörtlich aus einer DM oder einem Kommentar, samt schlechter Grammatik.",
+      "match": "^\\s*[\\\"„“'‚][^\\\"“”'‘]{5,120}[\\\"“”'‘][,.]?\\s*(?:okay|ok|gut|verstehe|klar|alles klar|na gut|hier|stimmt)",
+      "en": {
+        "name": "The Objection",
+        "template": "\"{Objection they actually say}.\" Fine. Here is the version that works anyway.",
+        "example": "\"I don't want to be on camera.\" Fine. Here is the faceless version that still sells.",
+        "on_screen": "\"I HATE BEING ON CAMERA\"",
+        "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:fine|ok|okay|sure|right|here)"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Vorher/Nachher",
+      "template": "{Zeig das Alte}. {Zeig das Neue}. {Ein Satz zum Hebel}.",
+      "example": "So sah mein Profil im März aus. So sieht es heute aus. Ich habe nur das Namensfeld geändert.",
+      "on_screen": "MÄRZ  /  HEUTE",
+      "best_for": "Alles Visuelle. Der Schnitt zwischen den beiden Bildern ist der Hook, die Worte sind Nebensache.",
+      "trap": "Drei Hebel. Nenne eine Sache, die sich geändert hat, sonst ist die Verwandlung nicht mehr glaubwürdig.",
+      "match": "\\bso sah\\b[^.!?]{0,60}[.!?]\\s*so sieht\\b|\\b(?:das|so) war\\b[^.!?]*[.!?]\\s*(?:das|so) ist\\b|\\bvorher\\b[^.!?]{0,60}\\bnachher\\b|\\bwenn ich (?:zurückschaue|zurückblicke)\\b",
+      "en": {
+        "name": "Before And After, On Screen",
+        "template": "{Show the old thing}. {Show the new thing}. {One sentence on the lever}.",
+        "example": "This was my profile in March. This is it now. I changed the name field, nothing else.",
+        "on_screen": "MARCH  /  NOW",
+        "match": "\\b(?:this|that) was\\b[^.!?]*[.!?]\\s*(?:this|that) is\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bi (?:look|looked) back at\\b"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Der Aufruf",
+      "template": "{Konkrete Gruppe}: Das hier ist das, was ihr ignoriert.",
+      "example": "Fotografen unter 2.000 Euro pro Shooting: Das ist die Preisseite, vor der ihr euch drückt.",
+      "on_screen": "FOTOGRAFEN UNTER 2.000 €",
+      "best_for": "Ein breites Publikum auf das eine herunterschneiden, das kauft. Die Send-Rate steigt, weil Leute sich gegenseitig markieren.",
+      "trap": "Eine Gruppe, die so groß ist, dass es kein Aufruf mehr ist. „Unternehmer“ ist keine Gruppe.",
+      "match": "^\\s*(?:an alle|alle|liebe)\\s+\\w+|^\\s*[\\wäöüß-]{4,30}(?:\\s+(?:unter|über|mit|ohne|ab|aus)\\s+[^,:]{1,25})?\\s*:|^\\s*(?:achtung|aufgepasst|hört her)\\b",
+      "en": {
+        "name": "The Callout",
+        "template": "{Specific group}, this is the one you have been ignoring.",
+        "example": "Photographers charging under $2,000: this is the pricing page you have been avoiding.",
+        "on_screen": "PHOTOGRAPHERS UNDER $2K",
+        "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Die Flop-Bilanz",
+      "template": "Meine ersten {N} {Versuche} haben nichts gebracht. Bei {N+1} war eine Sache anders.",
+      "example": "Meine ersten 47 Reels hatten im Schnitt 300 Views. Nummer 48 hatte 400.000. Eine Sache war anders.",
+      "on_screen": "47 FLOPS, DANN DAS",
+      "best_for": "Leute am Anfang, also der größte Teil des Publikums. Hohe Kommentarrate.",
+      "trap": "Die Veränderung nach Glück klingen lassen. Wenn die Antwort „Ich hatte Glück“ ist, gibt es kein Video.",
+      "match": "\\bmeine[nrs]? ersten\\s+(?:\\d+|zwei|drei|vier|fünf|zehn|zwanzig|dreißig|fünfzig|hundert)\\b|\\bersten\\s+\\d+\\s+(?:reels?|videos?|posts?|kunden|monate|wochen)\\b",
+      "en": {
+        "name": "The Flop Record",
+        "template": "My first {N} {attempts} did nothing. Here is what changed on {N+1}.",
+        "example": "My first 47 reels averaged 300 views. Number 48 did 400,000. One thing was different.",
+        "on_screen": "47 FLOPS, THEN THIS",
+        "match": "\\bmy first\\s+\\d+\\b|\\bfirst\\s+\\d+\\s+(?:reels?|videos?|posts?|clients?|months?)\\b"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Die wörtliche Frage",
+      "template": "„{Frage, genau so gestellt}“ – die bekomme ich jede Woche.",
+      "example": "„Wie poste ich regelmäßig, ohne es zu hassen?“ Die Frage bekomme ich jede Woche.",
+      "on_screen": "JEDE WOCHE GEFRAGT",
+      "best_for": "Suche. Eine Frage, so getippt, wie Leute sie tippen, ist genau das, womit die Instagram-Suche abgleicht.",
+      "trap": "Die Frage glattbügeln. Der Wert liegt darin, dass sie in ihren Worten ist, Tippfehler inklusive.",
+      "match": "^\\s*[\\\"„“']?(?:wie|was|warum|wieso|weshalb|wann|wo|wer|welche[rns]?|kann|soll|sollte|muss|darf|ist|sind|hast du|habt ihr|lohnt sich|brauche ich|brauch ich)\\b[^?]{3,110}\\?",
+      "en": {
+        "name": "The Verbatim Question",
+        "template": "\"{Question exactly as it was asked}\" - I get this every week.",
+        "example": "\"How do I post consistently without hating it?\" I get this one every week.",
+        "on_screen": "ASKED EVERY WEEK",
+        "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Kopf an Kopf",
+      "template": "{A} gegen {B}. Ich habe beides {Zeit} getestet, und es war nicht mal knapp.",
+      "example": "Karussells gegen Reels. Ich habe beides 90 Tage getestet, und es war nicht mal knapp.",
+      "on_screen": "KARUSSELL vs. REEL",
+      "best_for": "Kommentare. Die Leute kommen schon mit einer Meinung an, und genau das ist der Punkt.",
+      "trap": "Sich nicht entscheiden. Ein Vergleich mit diplomatischem Ende ist ein Video ohne Ende.",
+      "match": "\\b(?:vs\\.?|versus)\\s|^\\s*[\\wäöüß-]+(?:\\s[\\wäöüß-]+)?\\s+gegen\\s+[\\wäöüß-]+(?:\\s[\\wäöüß-]+)?\\s*[.!?]|\\bunterschied(?:e)? zwischen\\b|\\bich habe beides\\b",
+      "en": {
+        "name": "Head To Head",
+        "template": "{A} versus {B}. I ran both for {time} and one of them was not close.",
+        "example": "Carousels versus reels. I ran both for 90 days and it was not close.",
+        "on_screen": "CAROUSELS vs REELS",
+        "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Kaltstart-Demo",
+      "template": "{Mitten in der Handlung starten.} Schau, was das hier macht.",
+      "example": "Schau, was passiert, wenn ich die Caption eines Konkurrenten hier reinkopiere.",
+      "on_screen": "SCHAU DIR DAS AN",
+      "best_for": "Bildschirmaufnahmen und alles mit sichtbarem Ergebnis. Kein Vorlauf, die Hand bewegt sich schon.",
+      "trap": "Ein Ergebnis, das zwölf Sekunden braucht. Wenn der Gewinn langsam kommt, schneide direkt hin und zeig das Warten danach.",
+      "match": "^\\s*(?:schau|schaut|guck|guckt|seht)\\b[^.!?]{0,10}\\b(?:was|mal|dir|euch|her|zu)\\b|^\\s*(?:lass|lasst) (?:mich|mal) (?:dir |euch )?(?:zeigen|kurz zeigen)\\b|^\\s*sprich mir nach\\b",
+      "en": {
+        "name": "Cold Open Demo",
+        "template": "{Start mid-action, already doing the thing.} Watch what this does.",
+        "example": "Watch what happens when I paste a competitor's caption into this.",
+        "on_screen": "WATCH THIS",
+        "match": "^\\s*watch (?:what|this|me)\\b|^\\s*(?:let me|lemme) show you\\b|^\\s*repeat after me\\b"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Die Deadline",
+      "template": "{Sache} ändert sich am {Datum}. Mach {Aktion} vorher.",
+      "example": "Dein Raster schneidet die Cover ab, sobald du ein Reel postest. Repariere zuerst die Cover.",
+      "on_screen": "BEVOR DU WIEDER POSTEST",
+      "best_for": "Echte Dringlichkeit: Plattform-Änderungen, saisonale Fenster, neue Regeln.",
+      "trap": "Erfundene Dringlichkeit. Eine falsche Deadline, und jede künftige wird abgewertet.",
+      "match": "\\b(?:bevor|ehe|sobald) (?:du|ihr|es|sie|der|die|das)\\b[^.!?]{0,60}\\b(?:ändert|endet|schließt|abläuft|läuft ab|postest|verschwindet)\\b|\\bab (?:dem )?\\d{1,2}\\.\\s?(?:\\d{1,2}\\.|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)|\\bbis (?:ende )?20\\d\\d\\b|\\bändert sich am\\b",
+      "en": {
+        "name": "The Deadline",
+        "template": "{Thing} changes on {date}. Do {action} before then.",
+        "example": "Your top nine grid crops change the second you post a reel. Fix the covers first.",
+        "on_screen": "BEFORE YOU POST AGAIN",
+        "match": "\\bbefore (?:you|it|they|the)\\b[^.!?]*\\b(?:change|changes|end|ends|close|closes|expires|goes)\\b|\\bchanges on\\b|\\bby 20\\d\\d\\b"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Die Erlaubnis",
+      "template": "Du brauchst kein(e) {Ding, das alle für nötig halten}.",
+      "example": "Du brauchst keine Nische. Du brauchst eine Person, die du beim Namen nennen kannst.",
+      "on_screen": "DU BRAUCHST KEINE NISCHE",
+      "best_for": "Erleichterung. Sehr hohe Save-Rate, weil sie ein Hindernis wegnimmt statt eine Aufgabe draufzulegen.",
+      "trap": "Das Hindernis wegnehmen und nichts an seine Stelle setzen. Die zweite Hälfte ist das ganze Video.",
+      "match": "\\b(?:du brauchst|ihr braucht|man braucht) (?:keine?n?|nicht)\\b|\\bhör auf,? (?:zu versuchen|dir sorgen|dir gedanken)\\b|\\bdu musst (?:nicht|keine?n?)\\b",
+      "en": {
+        "name": "Permission",
+        "template": "You do not need {the thing everyone says you need}.",
+        "example": "You do not need a niche. You need one person you can name.",
+        "on_screen": "YOU DON'T NEED A NICHE",
+        "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bstop (?:trying to|worrying about)\\b"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Mitten im Satz",
+      "template": "{…und genau da {die Wendung}.}",
+      "example": "…und genau da wollte der Kunde sein Geld zurück. Drei Tage nach der Freigabe.",
+      "on_screen": "ER WOLLTE SEIN GELD ZURÜCK",
+      "best_for": "Geschichten. Mitten in der Szene zu starten gibt dem Zuschauer das Gefühl, zu spät zu kommen, und das ist ein Grund zu bleiben.",
+      "trap": "Die Lücke nie füllen. Liefere den Vorlauf bis Sekunde acht nach, sonst wirkt es wie ein Fehler.",
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:und (?:genau )?(?:da|dann|in dem moment)|also (?:hat|sagte|meinte) (?:er|sie))\\b|^\\s*(?:äh|ähm)\\b",
+      "en": {
+        "name": "Mid-Sentence Start",
+        "template": "{...and that is when {the turn}.}",
+        "example": "...and that is when the client asked for the money back. Three days after approving it.",
+        "on_screen": "HE ASKED FOR A REFUND",
+        "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they) (?:said|asked))\\b|^\\s*(?:uh|um)\\b"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Umgedrehtes Sprichwort",
+      "template": "{Bekanntes Sprichwort, umgedreht.}",
+      "example": "Qualität setzt sich nicht durch.",
+      "on_screen": "QUALITÄT SETZT SICH NICHT DURCH",
+      "best_for": "Kommentare. Der Zuschauer muss kurz prüfen, ob er sich verhört hat.",
+      "trap": "Ein Sprichwort umdrehen, das niemand kennt. Das Original muss ein Reflex sein, sonst ist die Umkehrung nur ein Satz.",
+      "match": "\\bsetzt sich nicht durch\\b|^\\s*[\\wäöüß][\\wäöüß' ]{2,34}\\b(?:gewinnt|gewinnen|verliert|verlieren|ist|sind|lohnt sich)\\s+(?:(?:nicht|nie)\\s+)?(?:überbewertet|unterbewertet|tot|falsch|zuerst|zuletzt)\\b",
+      "en": {
+        "name": "Contrarian Flip",
+        "template": "{Well-known saying, inverted.}",
+        "example": "Nice guys finish first.",
+        "on_screen": "NICE GUYS FINISH FIRST",
+        "match": "^\\s*[A-Za-z][\\w' ]{2,34}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are)\\s+(?:first|last|dead|wrong|right|better|overrated|underrated)\\b"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Die Statistik",
+      "template": "{N} % der {Gruppe} {überraschende Tatsache}.",
+      "example": "80 % meiner Reels hatten unter 500 Views.",
+      "on_screen": "80 % UNTER 500 VIEWS",
+      "best_for": "Sends. Eine Zahl, die man beim Abendessen weitererzählen kann, wird an jemanden geschickt.",
+      "trap": "Eine Statistik ohne Quelle. Sag im Video, woher sie kommt, oder lass sie weg.",
+      "match": "^\\s*\\d[\\d,.]*\\s?(?:%|prozent\\b)|\\b\\d[\\d,.]*\\s?(?:%|prozent\\b)\\s+(?:der|aller|meiner|unserer|deiner|von)\\b",
+      "en": {
+        "name": "The Statistic",
+        "template": "{N}% of {group} {surprising fact}.",
+        "example": "33% of high school graduates never read another book.",
+        "on_screen": "33% NEVER READ AGAIN",
+        "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+of\\b"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Die Enthüllung",
+      "template": "Das ist der/die/das neue {Ding}.",
+      "example": "Das ist die neue Sony-Kompakte, und sie behebt genau das, was ich gehasst habe.",
+      "on_screen": "DIE NEUE",
+      "best_for": "Alles Physische oder Visuelle. Das Objekt ist der Hook, die Worte sind Untertitel dazu.",
+      "trap": "Das Ding hochhalten, ohne zu sagen, was es ändert. Eine Enthüllung ohne Einsatz ist Werbung.",
+      "match": "^\\s*(?:so,?\\s+)?(?:das|hier) (?:ist|sind)\\s+(?:der|die|das|mein|meine)\\s+neue[nrs]?\\b|^\\s*(?:das|dieses|diese|dieser) (?:neue|kleine|winzige)\\b|^\\s*(?:dieses|diese|dieser) \\w+ hat (?:den|die|das|einen|eine)\\b",
+      "en": {
+        "name": "The Reveal",
+        "template": "This is the new {thing}.",
+        "example": "This is the new Sony point and shoot, and it fixes the one thing I hated.",
+        "on_screen": "THE NEW ONE",
+        "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new)\\b|^\\s*(?:so,?\\s+)?this (?:new|tiny|little)\\b|^\\s*this \\w+ has (?:the|a)\\b"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Fremdes Ergebnis",
+      "template": "Es gibt da {eine Person}, die {Ergebnis} in {Zeit} geschafft hat.",
+      "example": "Es gibt da eine Creatorin, die in einem einzigen Monat eine Million Abonnenten bekommen hat.",
+      "on_screen": "1 MIO. ABOS IN 1 MONAT",
+      "best_for": "Beleg, wenn der Nutzer noch keine eigene Zahl hat. Dritte Person ist erlaubt, wenn es stimmt.",
+      "trap": "Kein Name und kein Link. Ein anonymes Wunder ist ein Gerücht.",
+      "match": "\\bes (?:gab|gibt) (?:da )?(?:eine?n?|diese[nrs]?)\\b|\\b(?:ein|eine) (?:typ|kunde|kundin|creator|creatorin|gründer|gründerin|freund|freundin|student|studentin|kollege|kollegin)\\b[^.!?]{0,15}\\b(?:hat|der|die)\\b",
+      "en": {
+        "name": "Someone Else's Result",
+        "template": "There was one {person} who {outcome} in {time}.",
+        "example": "There was one creator who grew a million subscribers in a single month.",
+        "on_screen": "1M SUBS IN ONE MONTH",
+        "match": "\\bthere (?:was|is) (?:one|a|this)\\b|\\b(?:one|a) (?:guy|girl|creator|student|founder|kid|client|friend) (?:i know |who |that )(?:\\w+ed|grew|made|built|went|took|got|hit)\\b|\\bwe had a new\\b"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Der Superlativ",
+      "template": "Der {schnellste / größte / einzige} Weg zu {Ziel} ist {die Antwort}.",
+      "example": "Der schnellste Weg zu Selbstvertrauen sind Belege, mit denen du nicht diskutieren kannst.",
+      "on_screen": "DER SCHNELLSTE WEG",
+      "best_for": "Videos mit einer einzigen Aussage ohne Geschichte. Die häufigste Form in freier Wildbahn und die, die man am leichtesten schlecht schreibt.",
+      "trap": "Ein Superlativ mit weicher Antwort. Wenn die zweite Hälfte „Konstanz“ ist, hast du nichts gesagt, und die Kommentare sagen es dir.",
+      "match": "^\\s*(?:der|die|das)?\\s*(?:schnellste|beste|schlechteste|größte|einfachste|schwierigste|einzige|wichtigste|teuerste|günstigste)[nrs]?\\s+\\w+|\\b(?:der|die|das) (?:schnellste|beste|einfachste|einzige) (?:weg|art|methode|trick)\\b",
+      "en": {
+        "name": "The Superlative",
+        "template": "The {fastest / biggest / only} {thing} is {the answer}.",
+        "example": "The fastest way to get confident is to build evidence you cannot argue with.",
+        "on_screen": "THE FASTEST WAY",
+        "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b"
+      }
+    }
+  ],
+  "classify_order": [
+    1,
+    23,
+    5,
+    4,
+    3,
+    15,
+    20,
+    7,
+    9,
+    26,
+    25,
+    24,
+    18,
+    17,
+    8,
+    6,
+    16,
+    12,
+    10,
+    2,
+    13,
+    19,
+    21,
+    22,
+    11,
+    14
+  ]
+}

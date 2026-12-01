@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "instagram-agent-skill",
+  "description": "Das Instagram-Agent-Skillpaket für Claude, deutsche Fassung",
+  "owner": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
+  "plugins": [
+    {
+      "name": "instagram-agent",
+      "description": "Dreizehn deutsche Claude-Skills für Instagram, mit bewertetem Hook-Panel, Recherche-Skill, Caption-Prüfer mit Werbekennzeichnung und einem Humanizer für deutsche Texte.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Jakeschincariol/instagram-agent-skill"
+    }
+  ]
+}

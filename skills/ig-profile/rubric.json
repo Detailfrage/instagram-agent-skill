@@ -1,0 +1,106 @@
+{
+  "version": "2.0",
+  "language": "de",
+  "total": 100,
+  "note": "Zwölf Punkte, 100 Punkte gesamt. Ehrlich bewerten: Eine großzügige Bewertung hilft niemandem. Die meisten Profile landen beim ersten Durchgang in den 30ern und 40ern. Die Gewichtung ist Absicht: Namensfeld, erste Bio-Zeile und die drei Angepinnten zählen mehr als das Foto, weil genau das ein Fremder, der von einem Reel kommt, verarbeitet, bevor er entscheidet, ob er folgt. Die Pflicht-Checks unter legal_checks werden nicht bepunktet; sie sind deutsches Recht, kein Geschmack. Das ist keine Rechtsberatung: Im Zweifel eine Anwältin, einen Anwalt oder die IHK fragen.",
+  "items": [
+    {
+      "id": "name_field",
+      "label": "Namensfeld",
+      "points": 12,
+      "full_marks": "Das Namensfeld (30 Zeichen, die fette Zeile, nicht der Handle) trägt den Namen plus das, was die Person macht, in Wörtern, nach denen gesucht wird: „Dana Ruiz | Angebotsvorlagen“. Dieses Feld wird von der Instagram-Suche erfasst, und die meisten Accounts verschenken es an den Namen allein.",
+      "common_fail": "Nur ein Name, oder ein Name mit Emoji."
+    },
+    {
+      "id": "bio_first_line",
+      "label": "Bio, erste Zeile",
+      "points": 12,
+      "full_marks": "Zeile eins sagt, für wen das hier ist und was sich für diese Leute ändert, in ihren Worten. Kein Jobtitel, keine Liste von Adjektiven, keine drei Emojis mit senkrechten Strichen dazwischen.",
+      "common_fail": "„Unternehmer | Kaffeeliebhaber | Hundepapa“."
+    },
+    {
+      "id": "bio_body",
+      "label": "Bio, Rest",
+      "points": 8,
+      "full_marks": "Der Rest der 150 Zeichen trägt einen Beleg oder ein konkretes Angebot und liest sich als Satz, nicht als Liste mit senkrechten Strichen.",
+      "common_fail": "Stichwortsalat oder leerer Platz."
+    },
+    {
+      "id": "pinned_three",
+      "label": "Die drei Angepinnten",
+      "points": 10,
+      "full_marks": "Drei Beiträge oben im Raster angepinnt, mit drei verschiedenen Aufgaben: der beste Beleg, die klarste Erklärung des Angebots und die beste Vorstellung der Person. Nicht zufällig die drei mit den meisten Views.",
+      "common_fail": "Nichts angepinnt, also steht oben im Raster, was zuletzt gepostet wurde."
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "points": 8,
+      "full_marks": "Ein Ziel, das zu dem passt, was die Bio gerade versprochen hat. Bis zu fünf Links sind erlaubt; mehr als zwei sind ein Menü, und ein Menü konvertiert schlechter als eine Tür. (Der Impressums-Link zählt nicht als Menüpunkt, siehe Pflicht-Checks.)",
+      "common_fail": "Ein Linkbaum mit elf Optionen, oder gar kein Link."
+    },
+    {
+      "id": "highlights",
+      "label": "Highlights",
+      "points": 8,
+      "full_marks": "Vier bis sechs Highlights, benannt nach den Fragen, die Käufer wirklich stellen: Preise, Ergebnisse, So funktioniert's, Über mich. Einheitliche Cover. Nichts, was älter als ein Jahr ist, ganz vorne.",
+      "common_fail": "„Random“, „Life“, „Faves“, oder 14 Highlights ohne Ordnung."
+    },
+    {
+      "id": "grid_legibility",
+      "label": "Raster lesbar",
+      "points": 8,
+      "full_marks": "Die ersten neun Cover sind in Vorschaugröße lesbar und sagen ohne ein einziges Tippen, worum es im Account geht. Reel-Cover sind bewusst gewählt, nicht das erste Bild.",
+      "common_fail": "Neun Cover mit einem Gesicht mitten im Wort und ohne Text."
+    },
+    {
+      "id": "photo",
+      "label": "Profilbild",
+      "points": 6,
+      "full_marks": "Das Gesicht füllt etwa 60 % eines Kreises, der mit rund 40 Pixeln angezeigt wird. Augen sichtbar, in den letzten zwei Jahren aufgenommen, Hintergrund lenkt nicht ab.",
+      "common_fail": "Ganzkörperfoto, ein Logo für eine Personenmarke, oder ein Armlängen-Selfie im dunklen Raum."
+    },
+    {
+      "id": "handle",
+      "label": "Handle",
+      "points": 6,
+      "full_marks": "Lesbar, laut aussprechbar und derselbe Handle wie auf den anderen Plattformen. Keine gestapelten Unterstriche, keine Zahlen statt Buchstaben.",
+      "common_fail": "Ein Handle, den niemand schreiben kann, nachdem er ihn einmal gehört hat."
+    },
+    {
+      "id": "category_contact",
+      "label": "Kategorie und Kontakt",
+      "points": 6,
+      "full_marks": "Professionelles Konto mit einer Kategorie, die zum Angebot passt, und Kontakt-Buttons, die funktionieren. Eine E-Mail-Adresse, die gelesen wird, nicht die von 2019.",
+      "common_fail": "Privates Konto, also keine Insights und kein Kontakt-Button."
+    },
+    {
+      "id": "recent_activity",
+      "label": "Aktivität",
+      "points": 10,
+      "full_marks": "In den letzten sieben Tagen gepostet und auf Kommentare unter dem neuesten Beitrag geantwortet. Ein Account, der zuletzt im März gepostet hat, wirkt geschlossen.",
+      "common_fail": "Fünf Wochen Pause, oder eine Wand unbeantworteter Kommentare."
+    },
+    {
+      "id": "story_presence",
+      "label": "Story-Präsenz",
+      "points": 6,
+      "full_marks": "Gerade eine Story online, oder zumindest an den meisten Tagen. Das ist der Unterschied zwischen einem Profil und einem Menschen.",
+      "common_fail": "Nie ein Ring."
+    }
+  ],
+  "legal_checks": [
+    {
+      "id": "impressum",
+      "label": "Impressum",
+      "rule": "Wer den Account geschäftsmäßig nutzt, braucht nach § 5 DDG (früher TMG) ein Impressum. Die Schwelle ist niedrig: Schon das Vorstellen des eigenen Angebots oder ein Affiliate-Link kann reichen. Ein gut sichtbarer Link unter der Bio, der direkt zu einer Seite mit vollständigem Impressum führt, kann genügen. Versteckt hinter einem Linkbaum oder erst nach „mehr“ ist riskant.",
+      "check": "Ist der Account geschäftlich (Angebot, Kurse, Beratung, Affiliate)? Wenn ja: Führt ein sichtbarer Link direkt zum Impressum?"
+    },
+    {
+      "id": "werbekennzeichnung",
+      "label": "Werbekennzeichnung",
+      "rule": "Beiträge, für die es Geld oder eine andere Gegenleistung gab (auch Gratis-Produkte), müssen nach § 5a Abs. 4 UWG als Werbung erkennbar sein: „Werbung“ oder „Anzeige“ deutlich am Anfang, in Stories während der ganzen Einblendung lesbar. #ad oder #sponsored reichen nicht sicher. Gerichte haben verlangt, dass die Kennzeichnung schon im Vorschaubild im Raster erkennbar ist.",
+      "check": "Gibt es im Raster oder in den Highlights Kooperationen? Sind sie sichtbar gekennzeichnet?"
+    }
+  ]
+}
